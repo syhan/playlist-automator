@@ -121,6 +121,13 @@ jobs:
           restore-keys: |
             ncm-tokens-
 
+      # 留一份「续期前」的副本，用来判断本次到底有没有换到新 token
+      - name: remember tokens before refresh
+        run: |
+          if [ -f ~/.config/ncm-cli/tokens.enc.json ]; then
+            cp ~/.config/ncm-cli/tokens.enc.json /tmp/tokens.before.json
+          fi
+
       - name: checkout gh-pages work copy
         run: |
           git clone --single-branch --branch gh-pages \
@@ -139,8 +146,25 @@ jobs:
             node automator.mjs --apply $flags
           fi
 
-      - name: save refreshed tokens
+      # 只在真的换到新 token 时才存缓存。原来 `if: always()` 会在续期失败时
+      # 把**过期的** token 换个新 key 再存一份，restore-keys 取最新的那张，等于把好的覆盖掉。
+      - name: check tokens changed
+        id: tokens
         if: always()
+        run: |
+          changed=false
+          before=/tmp/tokens.before.json
+          now=~/.config/ncm-cli/tokens.enc.json
+          if [ -f "$now" ]; then
+            if [ ! -f "$before" ] || ! cmp -s "$before" "$now"; then
+              changed=true
+            fi
+          fi
+          echo "token 是否更新：$changed"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      - name: save refreshed tokens
+        if: always() && steps.tokens.outputs.changed == 'true'
         uses: actions/cache/save@v4
         with:
           path: ~/.config/ncm-cli/tokens.enc.json
