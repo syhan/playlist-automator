@@ -43,6 +43,7 @@ import { buildCover, writePost } from './lib/post.mjs'
 import { writeStats } from './lib/stats.mjs'
 import { doctor, printReport } from './lib/doctor.mjs'
 import { loadCredentials, loadTokens, saveTokens } from './lib/keystore.mjs'
+import { describeError } from './lib/retry.mjs'
 import { ensureSession } from './lib/auth.mjs'
 
 // ---------------------------------------------------------------- CLI
@@ -136,7 +137,7 @@ function writeSummary(patch = {}) {
 }
 
 /** 记一条警告（通知里只报条数，细节看日志） */
-function warn(msg) {
+export function warn(msg) {
   summary.warnings.push(msg)
   log(`  ! ${msg}`)
 }
@@ -371,7 +372,9 @@ async function stepTop() {
   const agg = aggregate(days)
   const top = topTracks(agg, topN)
   log(`  历史 ${days.length} 天 / ${agg.tracks.size} 首唯一曲目 → Top${top.length}`)
-  top.forEach((t, i) => log(`    ${String(i + 1).padStart(2)}. ${String(t.count).padStart(3)}× ${t.name} — ${t.artists.join('/')}`))
+  top.forEach((t, i) => {
+    log(`    ${String(i + 1).padStart(2)}. ${String(t.count).padStart(3)}× ${t.name} — ${t.artists.join('/')}`)
+  })
 
   // 加密 ID 来源优先级：当前精选（一次小请求） → 本地缓存的「全收录」映射 → 搜索兜底
   // 不在 CI 里拉「全收录」全量（4319 首 / 9 页 / 每页 ~1MB，跨洋很容易超时）
@@ -524,7 +527,7 @@ async function main() {
       const chk = await checkLogin()
       log(`  ncm-cli 确认：${chk.message ?? 'ok'}`)
     } catch (err) {
-      console.error(`\n登录态不可用：${err.message}\n先执行 ncm-cli login（扫码一次）`)
+      console.error(`\n登录态不可用：${describeError(err)}\n先执行 ncm-cli login（扫码一次）`)
       process.exit(1)
     }
   }
@@ -550,7 +553,7 @@ async function main() {
   if (opts.steps.includes('stats')) await run('stats', stepStats)
   if (opts.steps.includes('doctor')) await run('doctor', stepDoctor)
 
-  log('\n完成。' + (opts.apply ? '' : '（dry-run：线上未做任何改动）'))
+  log(`\n完成。${opts.apply ? '' : '（dry-run：线上未做任何改动）'}`)
   writeSummary()
 }
 

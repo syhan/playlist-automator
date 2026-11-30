@@ -55,6 +55,17 @@ node automator.mjs top --top 30       # 精选改成 Top30
 accessToken 只有 24 小时，`lib/auth.mjs` 会用 refreshToken 自行续期
 （ncm-cli 自带的续期有 bug，见该文件注释）。
 
+续期这一跳是跨洋请求，**偶发 0.6s 内的 `fetch failed`**（连接层被掐断，不是超时也不是
+业务错误码）：2026-11-27、11-30 两次跑批都死在首次续期上，几分钟后重试即恢复。
+`lib/retry.mjs` 因此做了三件事，避免「一次瞬断 = 一整天不跑」：
+
+- 只重试可能自愈的错误（连接层、5xx、非 JSON 的 WAF 页），接口明确返回 `code≠200` 不重试
+- 按**总时长**退避（默认 15 分钟，阶梯 3s/8s/15s/30s…），覆盖实测 4~12 分钟的抖动窗口
+- 续期彻底失败但旧 token 还剩 >5 分钟时，打 warning 继续跑；只有真的没 token 可用才退出
+
+失败时日志会带上 `cause.code`（`ENOTFOUND` / `ECONNRESET` / `UND_ERR_SOCKET` …）——
+只有 `fetch failed` 三个字等于什么都没说。
+
 ## 定时任务
 
 `.github/workflows/timer.yml` **没有 cron，只接受手动触发**。排期在一台常开的本地机器上：
@@ -79,7 +90,8 @@ accessToken 只有 24 小时，`lib/auth.mjs` 会用 refreshToken 自行续期
 跑批做的事：
 
 - 凭证来自 environment `job` 的三个 secret：`NCM_DEVICE` / `NCM_CREDENTIALS` / `NCM_TOKENS`（base64 的原始文件）
-- 续期后的 `tokens.enc.json` 通过 Actions cache 传给下一次运行
+- 续期后的 `tokens.enc.json` 通过 Actions cache 传给下一次运行；**只有真的换到新 token 才存**，
+  否则残留的过期 token 会被换个 key 再存一份，restore-keys 取最新的那张反而把好的覆盖掉
 - `workflow_dispatch` 支持 `dry_run`（只演练）和 `force_refresh`（强制续期）
 
 跑完推一条 [Bark](https://github.com/Finb/Bark) 通知到手机：成功发当天摘要（主题、几首、全收录加了几首），
