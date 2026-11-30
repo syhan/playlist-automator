@@ -163,6 +163,18 @@ jobs:
           echo "token 是否更新：$changed"
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
+      # 只在失败时打：ncm-cli 自己的日志能说明动态子命令（playlist/song/…）为什么没注册上
+      # —— 2026-11-30 的 `error: unknown command 'playlist'` 就是 manifest 请求出了问题
+      - name: dump ncm-cli log on failure
+        if: failure()
+        run: |
+          echo "::group::ncm-cli app.log (manifest 相关)"
+          grep -a "manifest" ~/.config/ncm-cli/app.log 2>/dev/null |
+            tail -n 20 |
+            sed -E 's/"(accessToken|refreshToken)[^"]*":"[^"]*"/"\1":"***"/g' ||
+            echo "(没有 app.log)"
+          echo "::endgroup::"
+
       - name: save refreshed tokens
         if: always() && steps.tokens.outputs.changed == 'true'
         uses: actions/cache/save@v4
