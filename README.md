@@ -62,7 +62,27 @@ accessToken 只有 24 小时，`lib/auth.mjs` 会用 refreshToken 自行续期
 - 机器：`10.0.0.177`（Armbian，aarch64，时区 Asia/Shanghai）
 - `playlist-dispatch.timer`：**工作日 21:00** 跑一次 `playlist-dispatch.service`
 - 那个 service 用 curl 打 `POST /repos/syhan/playlist-automator/actions/workflows/timer.yml/dispatches`（`{"ref":"main"}`），token 放在 `~/.config/playlist-automator.token`（600）
+- 脚本本体在仓库里：[`deploy/playlist-dispatch.sh`](deploy/playlist-dispatch.sh)，装到 `~/.local/bin/playlist-dispatch.sh`；
+  unit 在 `~/.config/systemd/user/playlist-dispatch.{service,timer}`
 - 查状态：`ssh 10.0.0.177 systemctl list-timers playlist-dispatch.timer`、`journalctl --user -u playlist-dispatch -n 20`
+- 验证线路（**不会触发跑批、不产生 run**）：`ssh 10.0.0.177 '~/.local/bin/playlist-dispatch.sh --recheck'`
+
+### 触发脚本做的三件事
+
+1. **先复检线路，再触发**：调 mihomo 的 `GET /group/{组}/delay` 当场让 url-test 组重新
+   选一遍节点。mihomo 的 `interval` 这台配的是 86400s（24h），线路在两次探测之间坏掉
+   就会一直打死节点——2026-12-17 21:00 就是这样整晚没触发。`--recheck` 可单独跑。
+2. **等结果，再决定要不要重跑**：dispatch 失败（包括 curl 连不上 GitHub）隔
+   5/10/15/20/30 分钟重试，共 6 次、跨度约 80 分钟；运行失败只重跑「线上一个字都没写」
+   的那两类（登录态不可用 / ncm-cli manifest 拉不下来），其它失败直接放弃，
+   避免重复写入歌单。
+3. **盯到出结论**：轮询 `/actions/runs/{id}` 直到 completed，再按 conclusion 收尾。
+
+改完脚本要同步到机器上：
+
+```bash
+scp deploy/playlist-dispatch.sh 10.0.0.177:.local/bin/playlist-dispatch.sh
+```
 
 为什么不用 GitHub 的 `schedule`（实测，不是猜）：
 
