@@ -24,6 +24,8 @@
 | `post` | 生成 `_posts/YYYY-MM-DD-fm896-radio.md` + 封面拼图 `images/cover_YYYYMMDD.jpg` + 首页用的缩略图 `images/thumbs/cover_YYYYMMDD.jpg` |
 | `stats` | 重算 `.stats/` 下的统计（歌曲/艺人/专辑/贡献者、`song_counts.csv`、可选 `stats.db`） |
 | `page` | 用全部快照重算站点上的 `/stats/` 统计页（`lib/page.mjs`，跟着跑批自动更新） |
+| `annual` | 年度报告（默认不跑；`--year 2021-2025` / `all` / `current`） |
+| `monthly` | 月度报告（默认不跑；`--month 2025-03` / `2021-07..2026-11` / `all` / `current`） |
 | `doctor` | 脏数据体检（`--apply` 时修复：补全缺失曲目、隔离坏快照、删空文章、重建封面、删掉内容重复的连续天只留最旧的一天） |
 
 不加 `--apply` 就是演练：只打印计划，线上不动，本地文件照常生成。
@@ -141,6 +143,18 @@ gh workflow run timer.yml --repo syhan/playlist-automator -f dry_run=true  # 演
 - 只读 gh-pages 里的快照，不需要 ncm-cli 凭证；手工补跑：
   `gh workflow run annual.yml --repo syhan/playlist-automator -f years=2021-2025`
 - `annual` 不在默认步骤里：`node automator.mjs all` 不会包含它
+- 12 月 31 日那天 21:30 先跑月报、21:50 再跑年报（月报页要挂进年度页，顺序不能反）
+
+### 月度报告 `/annual/<年>/<月>/`
+
+挂在年度页下面（年度页的「月报」区列出已生成的月份）。内容：四个月度亮点（月度歌曲 / 月度艺人 /
+月度点歌人 / 最热闹的一天）、当月每天的收录数、金曲 Top8 + 当月主题、艺人/点歌人 Top8、曲风与年代。
+
+- `.github/workflows/monthly.yml`：`workflow_dispatch`，`month` 参数留空 = 当前月
+- 177 上 `playlist-monthly.timer` 每天 21:30 跑一次，`ONLY_LAST_DAY=1` 让脚本只在
+  「明天是 1 号」时才真的 dispatch（systemd 没有"每月最后一天"的日历表达）
+- 本地补跑：`node automator.mjs monthly --month all`（会在当前月份之前的所有月份生成页面，
+  并回写对应年份的年度页）
 
 ### 首页
 

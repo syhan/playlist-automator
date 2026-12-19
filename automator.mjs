@@ -16,6 +16,7 @@
  *   stats     重算统计产物（可选 sqlite）
  *   page      重新生成站点统计页（gh-pages 的 /stats/）
  *   annual    重新生成年度报告（gh-pages 的 /annual/<年>/；默认不跑，--year 指定）
+ *   monthly   重新生成月度报告（gh-pages 的 /annual/<年>/<月>/；默认不跑，--month 指定）
  *
  * 用法：
  *   node automator.mjs                       # 全流程，只演练不写入
@@ -45,6 +46,7 @@ import { buildCover, writePost } from './lib/post.mjs'
 import { writeStats } from './lib/stats.mjs'
 import { writeStatsPage } from './lib/page.mjs'
 import { writeAnnualPages } from './lib/annual.mjs'
+import { writeMonthlyPages } from './lib/monthly.mjs'
 import { doctor, printReport } from './lib/doctor.mjs'
 import { loadCredentials, loadTokens, saveTokens } from './lib/keystore.mjs'
 import { describeError } from './lib/retry.mjs'
@@ -52,9 +54,9 @@ import { ensureSession } from './lib/auth.mjs'
 
 // ---------------------------------------------------------------- CLI
 
-const ALL_STEPS = ['snapshot', 'archive', 'clean', 'top', 'post', 'stats', 'page', 'annual', 'doctor']
-// annual 是独立的年度任务，不跟着每日跑
-const STEPS = ALL_STEPS.filter((s) => s !== 'annual')
+const ALL_STEPS = ['snapshot', 'archive', 'clean', 'top', 'post', 'stats', 'page', 'annual', 'monthly', 'doctor']
+// annual / monthly 是独立的周期任务，不跟着每日跑
+const STEPS = ALL_STEPS.filter((s) => !['annual', 'monthly'].includes(s))
 
 function parseArgs(argv) {
   const opts = {
@@ -67,6 +69,7 @@ function parseArgs(argv) {
     day: null,
     cache: './.cache',
     year: null,
+    month: null,
     refresh: true,
     refreshMap: false,
     forceRefresh: false,
@@ -80,6 +83,7 @@ function parseArgs(argv) {
     else if (a === '--top') opts.topN = Number(argv[++i])
     else if (a === '--day') opts.day = argv[++i]
     else if (a === '--year') opts.year = argv[++i]
+    else if (a === '--month') opts.month = argv[++i]
     else if (a === '--cache') opts.cache = argv[++i]
     else if (a === '--no-refresh') opts.refresh = false
     else if (a === '--refresh-map') opts.refreshMap = true
@@ -563,6 +567,34 @@ async function stepAnnual() {
   })
 }
 
+function parseMonthSpec(spec, days) {
+  const present = [...new Set(days.map((d) => d.day.slice(0, 6)))].sort()
+  const cur = day.replace(/-/g, '').slice(0, 6)
+  if (!spec || spec === 'current') return [cur]
+  if (spec === 'all') return present.filter((m) => m < cur)
+  if (spec.includes('..')) {
+    const [a, b] = spec.split('..').map((x) => x.replace('-', ''))
+    return present.filter((m) => m >= a && m <= b)
+  }
+  return spec
+    .split(',')
+    .map((x) => x.trim().replace('-', ''))
+    .filter((x) => /^\d{6}$/.test(x))
+}
+
+async function stepMonthly() {
+  log(tag('9. monthly — 月度报告'))
+  const { days } = loadSnapshots(dataDir)
+  const months = parseMonthSpec(opts.month ?? 'current', days)
+  log(`  月份：${months.join(', ') || '（没有可写的月份）'}`)
+  writeMonthlyPages(workDir, days, {
+    months,
+    log,
+    names: contributorNames(),
+    genreFile: path.join(path.dirname(path.resolve(opts.config)), 'genres.json'),
+  })
+}
+
 async function stepDoctor() {
   const report = await doctor({ workDir, fix: opts.apply, log })
   printReport(report, { fix: opts.apply, log })
@@ -622,6 +654,7 @@ async function main() {
   if (opts.steps.includes('stats')) await run('stats', stepStats)
   if (opts.steps.includes('page')) await run('page', stepPage)
   if (opts.steps.includes('annual')) await run('annual', stepAnnual)
+  if (opts.steps.includes('monthly')) await run('monthly', stepMonthly)
   if (opts.steps.includes('doctor')) await run('doctor', stepDoctor)
 
   log(`\n完成。${opts.apply ? '' : '（dry-run：线上未做任何改动）'}`)
