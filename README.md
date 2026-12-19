@@ -64,7 +64,8 @@ accessToken 只有 24 小时，`lib/auth.mjs` 会用 refreshToken 自行续期
 - 那个 service 用 curl 打 `POST /repos/syhan/playlist-automator/actions/workflows/timer.yml/dispatches`（`{"ref":"main"}`），token 放在 `~/.config/playlist-automator.token`（600）
 - 脚本本体在仓库里：[`deploy/playlist-dispatch.sh`](deploy/playlist-dispatch.sh)，装到 `~/.local/bin/playlist-dispatch.sh`；
   unit 在 `~/.config/systemd/user/playlist-dispatch.{service,timer}`
-- 年度报告单独一个 timer：`playlist-annual.timer` = **每年 12-31 21:30**，用 `WF=annual.yml` 调同一个脚本打 `annual.yml`
+- 年度报告单独一个 timer：`playlist-annual.timer` = **每年 12-31 21:50**，用 `WF=annual.yml` 调同一个脚本打 `annual.yml`
+- 月度报告：`playlist-monthly.timer` 每天 21:30 检查，`ONLY_LAST_DAY=1` 只在月末那天真的打 `monthly.yml`
 - 查状态：`ssh 10.0.0.177 systemctl list-timers playlist-dispatch.timer playlist-annual.timer`、
   `journalctl --user -u playlist-dispatch -n 20`
 - 验证线路（**不会触发跑批、不产生 run**）：`ssh 10.0.0.177 '~/.local/bin/playlist-dispatch.sh --recheck'`
@@ -140,14 +141,15 @@ gh workflow run timer.yml --repo syhan/playlist-automator -f dry_run=true  # 演
 
 另外有两页独立的统计页：
 - **数据** <https://syhan.github.io/playlist-automator/stats/>（顶栏「数据」）
-- **年度报告** <https://syhan.github.io/playlist-automator/annual/>（顶栏「年度」，每年一页，12 月底单独生成）
+- **年度报告** <https://syhan.github.io/playlist-automator/annual/>（顶栏「年度」，每年一页，12 月底单独生成；
+  年度页下面挂着每个月的月报 `/annual/<年>/<月>/`，每月最后一天生成）
 
 数据页
 它由 `node automator.mjs page`（`lib/page.mjs`）从全部快照现算，随每天跑批自动更新：
 月度产量与断档、重复度分布、Top 艺人 / 点歌人、Top 专辑、发行年代、曲风、按年月的记录覆盖率。
 曲风来自 `config/genres.json`（艺人 → iTunes 标签的缓存，覆盖播放量前 500 的艺人），没标注的计入「未标注」。
 年度报告由单独的 `.github/workflows/annual.yml` 生成（`node automator.mjs annual --year 2021-2025`），
-不跟每日跑批。
+月度报告由 `.github/workflows/monthly.yml` 生成（`node automator.mjs monthly --month 2025-03`），都不跟每日跑批。
 
 ## 为什么读快照不用 ncm-cli
 

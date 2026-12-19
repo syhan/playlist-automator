@@ -1,0 +1,58 @@
+name: monthly
+
+# 月度报告：每月最后一天跑一次（10.0.0.177 上的 playlist-monthly.timer 打 workflow_dispatch，
+# 每天 21:30 检查一次，只有当天是月末才真的触发）。
+# 手工补跑某个月：
+#   gh workflow run monthly.yml --repo syhan/playlist-automator \
+#     -f month=2025-03
+#
+# 只读 gh-pages 里的快照，不需要 ncm-cli 凭证；产物挂在 /annual/<年>/<月>/。
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "月份，如 2025-03（逗号分隔多个，或 all）；留空 = 当前月份"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: dada
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: checkout gh-pages work copy
+        run: |
+          git clone --single-branch --branch gh-pages \
+            "https://github.com/${{ github.repository }}.git" playlists
+
+      - name: build monthly report
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          args=""
+          if [ -n "$MONTH" ]; then args="--month $MONTH"; fi
+          node automator.mjs monthly $args
+
+      - name: deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./playlists
+          disable_nojekyll: true

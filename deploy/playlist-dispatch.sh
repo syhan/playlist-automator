@@ -31,6 +31,11 @@ DRY_RUN=false
 [ "${1:-}" = "--dry-run" ] && DRY_RUN=true
 
 log() { printf '%s %s\n' "$(date '+%F %T %Z')" "$*"; }
+
+# ONLY_LAST_DAY=1：只有今天是当月最后一天才真的触发（月度报告的 timer 每天跑一次这条检查）
+if [ "${ONLY_LAST_DAY:-}" = "1" ] && [ "$(date -d tomorrow +%d)" != "01" ]; then
+  log "不是月末，跳过"; exit 0
+fi
 die() { log "$*"; exit 1; }
 
 [ -r "$TOKEN_FILE" ] || die "缺少 $TOKEN_FILE"
