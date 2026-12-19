@@ -68,7 +68,7 @@ urlenc() { printf '%s' "$1" | jq -sRr @uri; }
 mihomo_recheck() { # 任何失败都只打日志，不影响跑批
   local sec json now kind res alive sel
   [ -r "$MIHOMO_CFG" ] || { log "没有 $MIHOMO_CFG，跳过线路复检"; return 0; }
-  sec=$(awk '/^secret:/{print $2; exit}' "$MIHOMO_CFG") || sec=""  # 这台没配 secret
+  sec=$(awk '/^secret:/{print $2; exit}' "$MIHOMO_CFG" | tr -d '"' | tr -d "'") || sec=""  # 这台没配 secret
   json=$(curl -sS --max-time 10 -H "Authorization: Bearer $sec" \
     "$MIHOMO_API/proxies" 2>/dev/null) || {
     log "mihomo API 没响应，跳过线路复检"; return 0; }
