@@ -509,7 +509,6 @@ async function stepStats() {
 async function stepPage() {
   log(tag('7. page — 统计页 /stats/'))
   const { days } = loadSnapshots(dataDir)
-  const agg = aggregate(days)
 
   // 昵称直接用 stats 步骤产出的 contributors 文件（uid 次数 昵称），不再打网络
   const names = new Map()
@@ -521,7 +520,7 @@ async function stepPage() {
     }
   }
 
-  writeStatsPage(workDir, days, agg, {
+  writeStatsPage(workDir, days, {
     log,
     names,
     genreFile: path.join(path.dirname(path.resolve(opts.config)), 'genres.json'),
