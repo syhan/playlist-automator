@@ -11,31 +11,46 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:940px;margin:0 auto;padding:64px 22px 96px}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:56px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:56px}
 .top a{font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
 .top a:hover{color:var(--ink)}
 .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
 h1{font-family:'Songti SC','Noto Serif CJK SC','Source Han Serif SC',Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.12;margin:14px 0 18px;letter-spacing:.01em}
-.lede{font-size:16.5px;color:var(--muted);max-width:62ch;margin:0 0 40px}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 64px}
-.card{background:var(--panel);padding:16px 14px}
+.lede{font-size:16.5px;color:var(--muted);max-width:100%;margin:0 0 40px}
+.cards{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 64px}
+.card{background:var(--panel);padding:16px 14px;flex:1 1 150px;min-width:0}
 .card b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .card b i{font-style:normal;font-size:12px;color:var(--soft);margin-left:3px}
 .card span{font-size:11.5px;color:var(--soft)}
 section{margin:0 0 72px}
 h2{font-family:'Songti SC','Noto Serif CJK SC','Source Han Serif SC',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:58ch}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:100%}
 .panel{border:1px solid var(--rule);background:var(--panel);padding:20px 18px 14px}
-.scroll{overflow-x:auto}
-.scroll svg{display:block;width:100%;min-width:var(--minw);height:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.scroll svg{display:block;width:100%;min-width:0;height:auto}
+.scroll.wide svg{min-width:var(--minw)}
 .note{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--soft);margin:10px 2px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--soft);font-size:12.5px;line-height:1.75}
 footer b{color:var(--muted);font-weight:600}
-@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+code{word-break:break-word}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .wrap{padding:40px 16px 64px}
+  .top{margin-bottom:32px}
+  h1{font-size:clamp(30px,9vw,40px);margin:10px 0 14px}
+  .lede{font-size:15px;margin-bottom:28px}
+  h2{font-size:22px}
+  .cards{margin-bottom:40px}
+  .card{padding:12px 12px;flex-basis:120px}
+  .card b{font-size:20px}
+  section{margin-bottom:48px}
+  .panel{padding:14px 12px 10px}
+  .sub{margin-bottom:16px}
+}
 
-.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 18px}
-.hl div{background:var(--panel);padding:18px 16px 20px;min-height:118px}
+.hl{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 18px}
+.hl div{background:var(--panel);padding:18px 16px 20px;min-height:118px;flex:1 1 230px;min-width:0}
 .hl em{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;font-size:10.5px;letter-spacing:.14em;color:var(--soft);margin-bottom:10px}
 .hl b{display:block;font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:21px;line-height:1.25;margin-bottom:6px}
 .hl span{font-size:12.5px;color:var(--muted)}
@@ -44,19 +59,17 @@ footer b{color:var(--muted);font-weight:600}
 .chip i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--soft);margin-left:6px}
 .yearlist{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
 .yearlist li{border-bottom:1px solid var(--rule)}
-.yearlist a{display:flex;align-items:baseline;gap:16px;padding:18px 2px;text-decoration:none}
+.yearlist a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:18px 2px;text-decoration:none}
 .yearlist a:hover b{color:var(--accent)}
 .yearlist b{font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:28px;min-width:74px}
-.yearlist span{font-size:13px;color:var(--muted)}
+.yearlist span{font-size:13px;color:var(--muted);flex:1 1 200px;min-width:0}
 .yearlist em{margin-left:auto;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--soft)}
-@media(max-width:760px){.hl{grid-template-columns:1fr}}
 .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
 .mg a{display:block;background:var(--panel);padding:12px 14px;text-decoration:none}
 .mg a:hover b{color:var(--accent)}
 .mg b{display:block;font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:19px;line-height:1.2}
 .mg span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--soft)}
-.hl.four{grid-template-columns:repeat(2,1fr)}
-@media(max-width:760px){.mg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.mg{grid-template-columns:repeat(2,1fr)}.hl div{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -77,16 +90,16 @@ footer b{color:var(--muted);font-weight:600}
 
   <section>
     <h2>月度亮点</h2>
-    <p class="sub">从这个月的快照里挑出来的四件事。</p>
-    <div class="hl four">
-      <div><em>月度歌曲</em><b>《生活因你而火热》</b><span>新裤子 · 出现 2 次</span></div><div><em>月度艺人</em><b>王菲</b><span>被播 9 次</span></div><div><em>月度点歌人</em><b>吼吼破喉咙</b><span>57 次，占本月 23.3%</span></div><div><em>最热闹的一天</em><b>2022-10-14</b><span>23 首 · 主题「怀念」</span></div>
+    <p class="sub">从这个月的快照里挑出来的五件事。</p>
+    <div class="hl">
+      <div><em>月度歌曲</em><b>《生活因你而火热》</b><span>新裤子 · 出现 2 次</span></div><div><em>月度艺人</em><b>王菲</b><span>被播 9 次</span></div><div><em>月度点歌人</em><b>吼吼破喉咙</b><span>57 次，占本月 23.3%</span></div><div><em>最热闹的一天</em><b>2022-10-14</b><span>23 首 · 主题「怀念」</span></div><div><em>新面孔</em><b>41 位</b><span>例如 店铺背景音乐、Joyside、旅行团乐队、ZaZaZsu 等，这个月第一次出现</span></div>
     </div>
   </section>
 
   <section>
     <h2>节奏：这个月每天</h2>
     <p class="sub">每天收录的曲目数（31 天）。最密的一天是 2022-10-14，23 首。</p>
-    <div class="panel"><div class="scroll" style="--minw:840px"><svg viewBox="0 0 840 240" role="img" aria-labelledby="days-t days-d" preserveAspectRatio="xMinYMin meet">
+    <div class="panel"><div class="scroll wide" style="--minw:840px"><svg viewBox="0 0 840 240" role="img" aria-labelledby="days-t days-d" preserveAspectRatio="xMinYMin meet">
   <title id="days-t">按发行年代分组的曲目次数</title>
   <desc id="days-d">柱状图，每个柱子是一个十年</desc>
 <line x1="34" y1="200" x2="832" y2="200" stroke="rgba(255,255,255,.06)"/>

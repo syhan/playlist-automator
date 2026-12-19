@@ -11,28 +11,43 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:940px;margin:0 auto;padding:64px 22px 96px}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:56px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:56px}
 .top a{font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
 .top a:hover{color:var(--ink)}
 .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
 h1{font-family:'Songti SC','Noto Serif CJK SC','Source Han Serif SC',Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.12;margin:14px 0 18px;letter-spacing:.01em}
-.lede{font-size:16.5px;color:var(--muted);max-width:62ch;margin:0 0 40px}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 64px}
-.card{background:var(--panel);padding:16px 14px}
+.lede{font-size:16.5px;color:var(--muted);max-width:100%;margin:0 0 40px}
+.cards{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 64px}
+.card{background:var(--panel);padding:16px 14px;flex:1 1 150px;min-width:0}
 .card b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .card b i{font-style:normal;font-size:12px;color:var(--soft);margin-left:3px}
 .card span{font-size:11.5px;color:var(--soft)}
 section{margin:0 0 72px}
 h2{font-family:'Songti SC','Noto Serif CJK SC','Source Han Serif SC',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:58ch}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:100%}
 .panel{border:1px solid var(--rule);background:var(--panel);padding:20px 18px 14px}
-.scroll{overflow-x:auto}
-.scroll svg{display:block;width:100%;min-width:var(--minw);height:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.scroll svg{display:block;width:100%;min-width:0;height:auto}
+.scroll.wide svg{min-width:var(--minw)}
 .note{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--soft);margin:10px 2px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--soft);font-size:12.5px;line-height:1.75}
 footer b{color:var(--muted);font-weight:600}
-@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+code{word-break:break-word}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .wrap{padding:40px 16px 64px}
+  .top{margin-bottom:32px}
+  h1{font-size:clamp(30px,9vw,40px);margin:10px 0 14px}
+  .lede{font-size:15px;margin-bottom:28px}
+  h2{font-size:22px}
+  .cards{margin-bottom:40px}
+  .card{padding:12px 12px;flex-basis:120px}
+  .card b{font-size:20px}
+  section{margin-bottom:48px}
+  .panel{padding:14px 12px 10px}
+  .sub{margin-bottom:16px}
+}
 </style>
 </head>
 <body>
@@ -53,7 +68,7 @@ footer b{color:var(--muted);font-weight:600}
   <section>
     <h2>节奏：每一年的月产量</h2>
     <p class="sub">每月收录多少首。2021 年 8–12 月是开台时的积压导入（一个月七百多首），之后稳定在每月几十首；中间那段空档是电台停更，不是没歌，是没记录。</p>
-    <div class="panel"><div class="scroll" style="--minw:840px"><svg viewBox="0 0 840 240" role="img" aria-labelledby="month-t month-d" preserveAspectRatio="xMinYMin meet">
+    <div class="panel"><div class="scroll wide" style="--minw:840px"><svg viewBox="0 0 840 240" role="img" aria-labelledby="month-t month-d" preserveAspectRatio="xMinYMin meet">
   <title id="month-t">每月收录曲目数</title>
   <desc id="month-d">2021 年 7 月到 2026 年 12 月，每月收录的曲目数折线，中间有断档</desc>
 <line x1="46" y1="210" x2="828" y2="210" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
@@ -82,7 +97,7 @@ footer b{color:var(--muted);font-weight:600}
   <section>
     <h2>长尾：74.3% 的歌只来过一次</h2>
     <p class="sub">4,778 首歌按出现次数分组。真正被反复播的，是很少的一小撮。</p>
-    <div class="panel"><div class="scroll" style="--minw:840px"><svg viewBox="0 0 840 92" role="img" aria-labelledby="repeat-t repeat-d" preserveAspectRatio="xMinYMin meet">
+    <div class="panel"><div class="scroll wide" style="--minw:840px"><svg viewBox="0 0 840 92" role="img" aria-labelledby="repeat-t repeat-d" preserveAspectRatio="xMinYMin meet">
   <title id="repeat-t">重复度分布</title>
   <desc id="repeat-d">曲目出现次数的占比，72.6% 只出现过一次</desc>
 <rect x="0.0" y="34" width="618.2" height="26" fill="#f08a59"/>
@@ -315,7 +330,7 @@ footer b{color:var(--muted);font-weight:600}
   <section>
     <h2>曲风：一档中文电台的底色</h2>
     <p class="sub">按艺人标注的曲风聚合（iTunes 标签，只覆盖播放量靠前的艺人，74% 有标注，其余计入「未标注」）。</p>
-    <div class="panel"><div class="scroll" style="--minw:840px"><svg viewBox="0 0 840 320" role="img" aria-labelledby="genres-t genres-d" preserveAspectRatio="xMinYMin meet">
+    <div class="panel"><div class="scroll wide" style="--minw:840px"><svg viewBox="0 0 840 320" role="img" aria-labelledby="genres-t genres-d" preserveAspectRatio="xMinYMin meet">
   <title id="genres-t">排名：Mandopop、未标注、Rock</title>
   <desc id="genres-d">横向条形图，10 项，按次数降序</desc>
 <text x="0" y="24" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f08a59">Mandopop</text>
@@ -364,7 +379,7 @@ footer b{color:var(--muted);font-weight:600}
   <section>
     <h2>覆盖：这张图能信多少</h2>
     <p class="sub">每一格是一个月，亮起来的天数越多说明那个月记录越完整。空白的地方没有快照，统计里也就没有那几天。</p>
-    <div class="panel"><div class="scroll" style="--minw:660px"><svg viewBox="0 0 660 322" role="img" aria-labelledby="cover-t cover-d" preserveAspectRatio="xMinYMin meet">
+    <div class="panel"><div class="scroll wide" style="--minw:660px"><svg viewBox="0 0 660 322" role="img" aria-labelledby="cover-t cover-d" preserveAspectRatio="xMinYMin meet">
   <title id="cover-t">每月有记录的天数</title>
   <desc id="cover-d">按年、月排列的方格，颜色越亮表示这个月记录的天数越多</desc>
 <text x="66" y="12" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">1</text>
