@@ -237,7 +237,7 @@ code{word-break:break-word}
 <rect x="150" y="194" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
 <rect x="150" y="194" width="53.3" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
 <text x="430" y="204" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">1</text>
-<text x="0" y="234" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">走马灯</text>
+<text x="0" y="234" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">等待</text>
 <rect x="150" y="224" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
 <rect x="150" y="224" width="53.3" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
 <text x="430" y="234" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">1</text>
@@ -387,7 +387,7 @@ code{word-break:break-word}
   </section>
 
   <footer>
-    <b>口径</b>：按自然月聚合 14 天的歌单快照；同一天重复添加的同一首歌只算一次；「点歌人」取快照里的添加者 uid。<br>
+    <b>口径</b>：按自然月聚合 14 天的歌单快照；同一天重复添加只算一次；同一首歌的不同 id / 名字变体按「歌名 + 主唱艺人」合并（艺人名也按网易云 id 归一）；「点歌人」取快照里的添加者 uid。<br>
     <b>月报</b>：每月最后一天由 <code>monthly</code> workflow 自动生成，也可以手工补跑
     <code>node automator.mjs monthly --month 2026-05</code>。
     <a href="../04/">← 4 月</a>
