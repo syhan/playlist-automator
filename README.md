@@ -84,8 +84,25 @@ accessToken 只有 24 小时，`lib/auth.mjs` 会用 refreshToken 自行续期
 改完脚本要同步到机器上：
 
 ```bash
-scp deploy/playlist-dispatch.sh 10.0.0.177:.local/bin/playlist-dispatch.sh
+scp deploy/playlist-dispatch.sh deploy/phone-shared.py 10.0.0.177:.local/bin/
 ```
+
+### 手机自动化（红米 K30）
+
+工作日日更触发前，177 会先通过 WiFi adb 操作常驻充电的红米 K30（`10.0.0.168:5555`，
+网易云已登录大藏藏）：
+
+- [`deploy/phone-shared.py`](deploy/phone-shared.py)：打开歌单 → 共享者面板 → 移除除
+  大藏藏 / 吼吼破喉咙外的协作者 → 邀请好友 → 复制链接 → 从剪贴板取出新的
+  `sharedId` 邀请链接（链接每次复制都会变）；结束时熄屏
+- 得到的链接作为 `timer.yml` 的 `invite_link` 输入传给 workflow，`lib/bark.mjs` 会把它
+  附在 Bark 成功通知正文里；没拿到链接时通知里会多一行 ⚠️。手机失败不阻塞日更
+- 手机策略：平时熄屏（`stay_on_while_plugged_in=0`、`screen_off_timeout=30000`、
+  `lockscreen.disabled=1`），脚本开头唤醒、结束时 `KEYCODE_SLEEP` 熄屏；网易云已加
+  入 Doze 白名单
+- **重启注意**：手机未 root，`adb tcpip 5555` 重启后会丢（`persist.adb.tcp.port` 写不进去），
+  重启后需重新插一次 USB 执行 `adb tcpip 5555`；因此不配置自动重启
+- 177 上的 adb 解包在 `~/.local/share/android-adb`，包装脚本为 `~/.local/bin/adb`
 
 为什么不用 GitHub 的 `schedule`（实测，不是猜）：
 
@@ -103,7 +120,7 @@ scp deploy/playlist-dispatch.sh 10.0.0.177:.local/bin/playlist-dispatch.sh
 
 - 凭证来自 environment `job` 的三个 secret：`NCM_DEVICE` / `NCM_CREDENTIALS` / `NCM_TOKENS`（base64 的原始文件）
 - 续期后的 `tokens.enc.json` 通过 Actions cache 传给下一次运行
-- `workflow_dispatch` 支持 `dry_run`（只演练）和 `force_refresh`（强制续期）
+- `workflow_dispatch` 支持 `dry_run`（只演练）、`force_refresh`（强制续期）和 `invite_link`（由 177 传入）
 
 跑完推一条 [Bark](https://github.com/Finb/Bark) 通知到手机：成功发当天摘要（主题、几首、全收录加了几首），
 点开直达当天歌单 <https://music.163.com/playlist?id=6876152675>；失败发错误和出错的步骤，
