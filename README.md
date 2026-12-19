@@ -136,6 +136,11 @@ gh workflow run timer.yml --repo syhan/playlist-automator -f dry_run=true  # 演
 封面流用原图（380px），墙用 220px 缩略图；样式在 `assets/mosaic.css`，交互在 `assets/coverflow.js`，
 数据直接从墙的 DOM 里读，不额外传 JSON。节目页仍是 pages-themes/minimal 的样式。
 
+另外有一页独立的 **数据** 页：<https://syhan.github.io/playlist-automator/stats/>（顶栏「数据」进入）。
+它由 `node automator.mjs page`（`lib/page.mjs`）从全部快照现算，随每天跑批自动更新：
+月度产量与断档、重复度分布、Top 艺人 / 点歌人、Top 专辑、发行年代、曲风、按年月的记录覆盖率。
+曲风来自 `config/genres.json`（艺人 → iTunes 标签的缓存），没标注的计入「未标注」。
+
 ## 为什么读快照不用 ncm-cli
 
 开放平台的 `playlist tracks` 不返回 `trackIds[].uid`（点歌人），也不返回加歌时间。
