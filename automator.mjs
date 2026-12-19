@@ -15,6 +15,7 @@
  *   post      生成文章 + 封面拼图
  *   stats     重算统计产物（可选 sqlite）
  *   page      重新生成站点统计页（gh-pages 的 /stats/）
+ *   annual    重新生成年度报告（gh-pages 的 /annual/<年>/；默认不跑，--year 指定）
  *
  * 用法：
  *   node automator.mjs                       # 全流程，只演练不写入
@@ -43,6 +44,7 @@ import { loadSnapshots, aggregate, topTracks, parseTheme } from './lib/aggregate
 import { buildCover, writePost } from './lib/post.mjs'
 import { writeStats } from './lib/stats.mjs'
 import { writeStatsPage } from './lib/page.mjs'
+import { writeAnnualPages } from './lib/annual.mjs'
 import { doctor, printReport } from './lib/doctor.mjs'
 import { loadCredentials, loadTokens, saveTokens } from './lib/keystore.mjs'
 import { describeError } from './lib/retry.mjs'
@@ -50,7 +52,9 @@ import { ensureSession } from './lib/auth.mjs'
 
 // ---------------------------------------------------------------- CLI
 
-const STEPS = ['snapshot', 'archive', 'clean', 'top', 'post', 'stats', 'page', 'doctor']
+const ALL_STEPS = ['snapshot', 'archive', 'clean', 'top', 'post', 'stats', 'page', 'annual', 'doctor']
+// annual 是独立的年度任务，不跟着每日跑
+const STEPS = ALL_STEPS.filter((s) => s !== 'annual')
 
 function parseArgs(argv) {
   const opts = {
@@ -62,6 +66,7 @@ function parseArgs(argv) {
     topN: null,
     day: null,
     cache: './.cache',
+    year: null,
     refresh: true,
     refreshMap: false,
     forceRefresh: false,
@@ -74,12 +79,13 @@ function parseArgs(argv) {
     else if (a === '--config') opts.config = argv[++i]
     else if (a === '--top') opts.topN = Number(argv[++i])
     else if (a === '--day') opts.day = argv[++i]
+    else if (a === '--year') opts.year = argv[++i]
     else if (a === '--cache') opts.cache = argv[++i]
     else if (a === '--no-refresh') opts.refresh = false
     else if (a === '--refresh-map') opts.refreshMap = true
     else if (a === '--force-refresh') opts.forceRefresh = true
     else if (a === 'all') opts.steps.push(...STEPS)
-    else if (STEPS.includes(a)) opts.steps.push(a)
+    else if (ALL_STEPS.includes(a)) opts.steps.push(a)
     else if (a === '-h' || a === '--help') {
       console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('*/')[0].replace(/^\/\*\*?/, ''))
       process.exit(0)
@@ -518,6 +524,45 @@ async function stepPage() {
   })
 }
 
+function parseYearSpec(spec, days) {
+  const present = [...new Set(days.map((d) => d.day.slice(0, 4)))].sort()
+  if (!spec || spec === 'all') return present
+  if (spec === 'current') return [day.slice(0, 4)]
+  const m = spec.match(/^(\d{4})\s*-\s*(\d{4})$/)
+  if (m) {
+    const [a, b] = [Number(m[1]), Number(m[2])]
+    return present.filter((y) => Number(y) >= a && Number(y) <= b)
+  }
+  return spec
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean)
+}
+
+function contributorNames() {
+  const names = new Map()
+  const file = path.join(workDir, '.stats/contributors')
+  if (!fs.existsSync(file)) return names
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const m = line.match(/^(\d+)\s+(\d+)\s+(.*)$/)
+    if (m) names.set(Number(m[1]), m[3].trim())
+  }
+  return names
+}
+
+async function stepAnnual() {
+  log(tag('8. annual — 年度报告'))
+  const { days } = loadSnapshots(dataDir)
+  const years = parseYearSpec(opts.year ?? 'current', days)
+  log(`  年份：${years.join(', ') || '（没有可写的年份）'}`)
+  writeAnnualPages(workDir, days, {
+    years,
+    log,
+    names: contributorNames(),
+    genreFile: path.join(path.dirname(path.resolve(opts.config)), 'genres.json'),
+  })
+}
+
 async function stepDoctor() {
   const report = await doctor({ workDir, fix: opts.apply, log })
   printReport(report, { fix: opts.apply, log })
@@ -576,6 +621,7 @@ async function main() {
   }
   if (opts.steps.includes('stats')) await run('stats', stepStats)
   if (opts.steps.includes('page')) await run('page', stepPage)
+  if (opts.steps.includes('annual')) await run('annual', stepAnnual)
   if (opts.steps.includes('doctor')) await run('doctor', stepDoctor)
 
   log(`\n完成。${opts.apply ? '' : '（dry-run：线上未做任何改动）'}`)

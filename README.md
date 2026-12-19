@@ -130,6 +130,18 @@ gh workflow run timer.yml --repo syhan/playlist-automator -f dry_run=true  # 演
 - 曲风来自 `config/genres.json`（艺人 → iTunes `primaryGenreName` 的缓存）。
   没有标注的艺人计入「未标注」，覆盖率会写在图下面；想提高覆盖率就往这个文件里补条目
 
+### 年度报告 `/annual/`
+
+`node automator.mjs annual --year 2021-2025` 生成的年度页（每年一页 + 索引页），
+内容：六个年度亮点（年度歌曲/艺人/点歌人/最热闹的一天/年度回归/新面孔或年度专辑）、
+月度节奏、金曲 Top10 + 全年歌单主题、艺人/点歌人 Top10、曲风与年代。
+
+- 由单独的 `.github/workflows/annual.yml` 跑，**不跟每日跑批**，只在每年 12 月底由
+  177 上的 `playlist-annual.timer`（12-31 21:30）触发
+- 只读 gh-pages 里的快照，不需要 ncm-cli 凭证；手工补跑：
+  `gh workflow run annual.yml --repo syhan/playlist-automator -f years=2021-2025`
+- `annual` 不在默认步骤里：`node automator.mjs all` 不会包含它
+
 ### 首页
 
 首页有两种看法，顶栏左上角切换（会记住选择，`#coverflow` 可直接深链到封面流）：
