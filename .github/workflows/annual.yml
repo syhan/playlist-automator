@@ -1,0 +1,57 @@
+name: annual
+
+# 年度报告：只在每年 12 月底跑一次（10.0.0.177 上的 playlist-annual.timer 打 workflow_dispatch），
+# 也可以手工补跑：
+#   gh workflow run annual.yml --repo syhan/playlist-automator \
+#     -f years=2021-2025
+#
+# 只读 gh-pages 里的快照、不写线上歌单，不需要 ncm-cli 凭证；产物是 /annual/ 与 /annual/<年>/。
+
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "年份，如 2025 / 2021-2025 / all；留空 = 当前年份"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: annual
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: dada
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: checkout gh-pages work copy
+        run: |
+          git clone --single-branch --branch gh-pages \
+            "https://github.com/${{ github.repository }}.git" playlists
+
+      - name: build annual report
+        env:
+          YEARS: ${{ inputs.years }}
+        run: |
+          args=""
+          if [ -n "$YEARS" ]; then args="--year $YEARS"; fi
+          node automator.mjs annual $args
+
+      - name: deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./playlists
+          disable_nojekyll: true

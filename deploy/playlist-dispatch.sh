@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 触发 playlist-automator 的 timer workflow，并盯住这次运行的结果。
+# 触发 playlist-automator 的 timer / annual workflow，并盯住这次运行的结果。
+# 默认打 timer.yml；年度报告由另一个 service 用 WF=annual.yml 调本脚本。
 #
 # workflow 侧没有 cron，排期全靠这个 systemd timer（工作日 21:00 CST）。
 #
@@ -17,7 +18,7 @@
 set -euo pipefail
 
 REPO=syhan/playlist-automator
-WF=timer.yml
+WF=${WF:-timer.yml}                     # 可用环境变量覆盖（年度报告用 annual.yml）
 REF=main
 TOKEN_FILE=$HOME/.config/playlist-automator.token
 API=https://api.github.com
