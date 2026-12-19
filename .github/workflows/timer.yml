@@ -37,6 +37,10 @@ on:
         description: "强制用 refreshToken 续期（忽略 cache 里的 token）"
         type: boolean
         default: false
+      invite_link:
+        description: "共享歌单邀请链接（177 手机自动化生成，会附到 Bark 通知里）"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -198,6 +202,7 @@ jobs:
           BARK_URL_ALWAYS: ${{ secrets.BARK_URL_ALWAYS }}
           BARK_URL_ON_SUCCESS: ${{ secrets.BARK_URL_ON_SUCCESS }}
           RUN_STATUS: ${{ job.status }}
+          INVITE_LINK: ${{ inputs.invite_link }}
         run: |
           # 失败通知点开直接看这次运行的日志（这三个是 runner 自带的默认变量）
           RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"

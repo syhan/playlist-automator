@@ -27,6 +27,9 @@ MAX_ATTEMPTS=${MAX_ATTEMPTS:-6}          # 总共最多触发几次（6 次跨�
 WAITS=(300 600 900 1200 1800)            # 第 2..6 次尝试前等多久（秒），累计 80 分钟
 RUN_TIMEOUT=${RUN_TIMEOUT:-2400}         # 单次运行最多盯 40 分钟
 POLL=${POLL:-15}                         # 轮询间隔（秒）
+PHONE_SCRIPT=${PHONE_SCRIPT:-$HOME/.local/bin/phone-shared.py}
+PHONE_TIMEOUT=${PHONE_TIMEOUT:-180}
+INVITE_LINK=""
 DRY_RUN=false
 [ "${1:-}" = "--dry-run" ] && DRY_RUN=true
 
@@ -108,10 +111,14 @@ if [ "${1:-}" = "--recheck" ]; then
 fi
 
 dispatch() { # 成功返回 0；HTTP 失败返回 1
-  local payload code tmp
-  payload="{\"ref\":\"$REF\""
-  [ "$DRY_RUN" = true ] && payload="$payload,\"inputs\":{\"dry_run\":\"true\"}"
-  payload="$payload}"
+  local payload code tmp inputs
+  inputs='{}'
+  [ "$DRY_RUN" = true ] && inputs=$(jq -nc '{dry_run:"true"}')
+  if [ -n "$INVITE_LINK" ]; then
+    inputs=$(printf '%s' "$inputs" | jq -c --arg link "$INVITE_LINK" '. + {invite_link:$link}')
+  fi
+  payload=$(jq -nc --arg ref "$REF" --argjson inputs "$inputs" \
+    '{ref:$ref} + (if ($inputs|length)>0 then {inputs:$inputs} else {} end)')
   tmp=$(mktemp)
   code=$(curl -sS --max-time 30 -o "$tmp" -w '%{http_code}' \
     -X POST \
@@ -194,6 +201,28 @@ retryable_failure() { # retryable_failure <run_id> —— 打原因；可安全�
   [ -n "$why" ] && log "失败原因：$why"
   [ -n "$why" ]
 }
+# 工作日日更：先在手机上清理共享协作者并生成新邀请链接，随 dispatch 一起交给 workflow。
+# 手机失败不阻塞日更：只是少一条邀请链接，日志里能看原因。
+if [ "$WF" = "timer.yml" ] && [ "$DRY_RUN" != true ]; then
+  if [ -x "$PHONE_SCRIPT" ]; then
+    log "手机上清理共享协作者并生成邀请链接…"
+    phone_err=$(mktemp)
+    if out=$(timeout "$PHONE_TIMEOUT" "$PHONE_SCRIPT" 2>"$phone_err"); then
+      link=$(printf '%s\n' "$out" | tail -n 1 | tr -d '\r')
+      case $link in
+        'https://y.music.163.com/m/playlist?'*) INVITE_LINK=$link ;;
+        *) log "手机返回的链接格式不对，忽略: ${link:0:60}" ;;
+      esac
+      [ -n "$INVITE_LINK" ] && log "邀请链接已生成（长度 ${#INVITE_LINK}）"
+    else
+      log "手机自动化失败（继续，不带邀请链接）: $(tail -n 3 "$phone_err" 2>/dev/null | tr '\n' ' ')"
+    fi
+    rm -f "$phone_err"
+  else
+    log "缺少 $PHONE_SCRIPT，跳过手机自动化"
+  fi
+fi
+
 attempt=1
 while :; do
   started=$(date +%s)
