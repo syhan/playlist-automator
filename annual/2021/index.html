@@ -50,6 +50,13 @@ footer b{color:var(--muted);font-weight:600}
 .yearlist span{font-size:13px;color:var(--muted)}
 .yearlist em{margin-left:auto;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--soft)}
 @media(max-width:760px){.hl{grid-template-columns:1fr}}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.mg a{display:block;background:var(--panel);padding:12px 14px;text-decoration:none}
+.mg a:hover b{color:var(--accent)}
+.mg b{display:block;font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:19px;line-height:1.2}
+.mg span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--soft)}
+.hl.four{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.mg{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -343,6 +350,14 @@ footer b{color:var(--muted);font-weight:600}
 <text x="397.75" y="122.97038724373576" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">313</text>
 <text x="397.75" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">未知</text>
 </svg></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>月报</h2>
+    <p class="sub">每个月的细账（每月最后一天生成），点进去看。</p>
+    <div class="mg">
+      <a href="./07/"><b>7 月</b><span>40 次 · 2 天</span></a><a href="./08/"><b>8 月</b><span>756 次 · 30 天</span></a><a href="./09/"><b>9 月</b><span>460 次 · 23 天</span></a><a href="./10/"><b>10 月</b><span>126 次 · 12 天</span></a><a href="./11/"><b>11 月</b><span>201 次 · 12 天</span></a><a href="./12/"><b>12 月</b><span>663 次 · 30 天</span></a>
     </div>
   </section>
 

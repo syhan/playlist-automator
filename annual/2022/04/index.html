@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2022 年 4 月月度报告 · FM89.6 刘群音乐电台</title>
+<meta name="description" content="2022 年 4 月 FM89.6 歌单的月度统计与亮点。">
+<style>
+:root{--bg:#0a0a0b;--panel:#101012;--ink:#f2f2f3;--muted:rgba(255,255,255,.62);--soft:rgba(255,255,255,.40);--rule:rgba(255,255,255,.10);--accent:#f08a59}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:940px;margin:0 auto;padding:64px 22px 96px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:56px}
+.top a{font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.top a:hover{color:var(--ink)}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:'Songti SC','Noto Serif CJK SC','Source Han Serif SC',Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.12;margin:14px 0 18px;letter-spacing:.01em}
+.lede{font-size:16.5px;color:var(--muted);max-width:62ch;margin:0 0 40px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 64px}
+.card{background:var(--panel);padding:16px 14px}
+.card b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.card b i{font-style:normal;font-size:12px;color:var(--soft);margin-left:3px}
+.card span{font-size:11.5px;color:var(--soft)}
+section{margin:0 0 72px}
+h2{font-family:'Songti SC','Noto Serif CJK SC','Source Han Serif SC',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:58ch}
+.panel{border:1px solid var(--rule);background:var(--panel);padding:20px 18px 14px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;width:100%;min-width:var(--minw);height:auto}
+.note{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--soft);margin:10px 2px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--soft);font-size:12.5px;line-height:1.75}
+footer b{color:var(--muted);font-weight:600}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 18px}
+.hl div{background:var(--panel);padding:18px 16px 20px;min-height:118px}
+.hl em{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;font-size:10.5px;letter-spacing:.14em;color:var(--soft);margin-bottom:10px}
+.hl b{display:block;font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:21px;line-height:1.25;margin-bottom:6px}
+.hl span{font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:232px;overflow:auto}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--rule);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.chip i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--soft);margin-left:6px}
+.yearlist{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.yearlist li{border-bottom:1px solid var(--rule)}
+.yearlist a{display:flex;align-items:baseline;gap:16px;padding:18px 2px;text-decoration:none}
+.yearlist a:hover b{color:var(--accent)}
+.yearlist b{font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:28px;min-width:74px}
+.yearlist span{font-size:13px;color:var(--muted)}
+.yearlist em{margin-left:auto;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--soft)}
+@media(max-width:760px){.hl{grid-template-columns:1fr}}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.mg a{display:block;background:var(--panel);padding:12px 14px;text-decoration:none}
+.mg a:hover b{color:var(--accent)}
+.mg b{display:block;font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:19px;line-height:1.2}
+.mg span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--soft)}
+.hl.four{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.mg{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">FM89.6 · 2022 年 4 月 · 月度报告</span>
+    <a href="../">2022 年度</a>
+    <a href="../../">所有年份</a>
+    <a href="../../../stats/">总览数据</a>
+  </div>
+
+  <h1>2022 年 4 月<br>299 次点歌</h1>
+  <p class="lede">4 月有 25 天留下记录，284 首歌、237 位艺人，合计约 21 小时。下面是这个月的几个切面。</p>
+
+  <div class="cards">
+    <div class="card"><b>25<i>天</i></b><span>有记录</span></div><div class="card"><b>299<i>次</i></b><span>收录</span></div><div class="card"><b>284<i>首</i></b><span>去重</span></div><div class="card"><b>237<i>位</i></b><span>艺人</span></div><div class="card"><b>23<i>位</i></b><span>点歌人</span></div>
+  </div>
+
+  <section>
+    <h2>月度亮点</h2>
+    <p class="sub">从这个月的快照里挑出来的四件事。</p>
+    <div class="hl four">
+      <div><em>月度歌曲</em><b>《呜呜》</b><span>达闻西乐队 · 出现 3 次</span></div><div><em>月度艺人</em><b>王菲</b><span>被播 13 次</span></div><div><em>月度点歌人</em><b>吼吼破喉咙</b><span>69 次，占本月 23.1%</span></div><div><em>最热闹的一天</em><b>2022-04-30</b><span>23 首 · 主题「分手」</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>节奏：这个月每天</h2>
+    <p class="sub">每天收录的曲目数（30 天）。最密的一天是 2022-04-30，23 首。</p>
+    <div class="panel"><div class="scroll" style="--minw:840px"><svg viewBox="0 0 840 240" role="img" aria-labelledby="days-t days-d" preserveAspectRatio="xMinYMin meet">
+  <title id="days-t">按发行年代分组的曲目次数</title>
+  <desc id="days-d">柱状图，每个柱子是一个十年</desc>
+<line x1="34" y1="200" x2="832" y2="200" stroke="rgba(255,255,255,.06)"/>
+<text x="28" y="204" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">0</text>
+<line x1="34" y1="16" x2="832" y2="16" stroke="rgba(255,255,255,.06)"/>
+<text x="28" y="20" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">23</text>
+<rect x="39.852" y="80" width="14.896000000000003" height="120" fill="rgba(242,242,243,.55)"/>
+<text x="47.3" y="75" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">15</text>
+<text x="47.3" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">1</text>
+<rect x="66.452" y="40" width="14.896000000000003" height="160" fill="rgba(242,242,243,.55)"/>
+<text x="73.9" y="35" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">20</text>
+<text x="73.9" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">2</text>
+<rect x="93.052" y="120.00000000000001" width="14.896000000000003" height="79.99999999999999" fill="rgba(242,242,243,.55)"/>
+<text x="100.50000000000001" y="115.00000000000001" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">10</text>
+<text x="100.50000000000001" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">3</text>
+<rect x="119.65200000000002" y="112" width="14.896000000000003" height="88" fill="rgba(242,242,243,.55)"/>
+<text x="127.10000000000002" y="107" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">11</text>
+<text x="127.10000000000002" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">4</text>
+<rect x="146.252" y="104" width="14.896000000000003" height="96" fill="rgba(242,242,243,.55)"/>
+<text x="153.70000000000002" y="99" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">12</text>
+<text x="153.70000000000002" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">5</text>
+<rect x="172.852" y="152" width="14.896000000000003" height="48" fill="rgba(242,242,243,.55)"/>
+<text x="180.3" y="147" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">6</text>
+<text x="180.3" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">6</text>
+<rect x="199.45200000000003" y="96.00000000000001" width="14.896000000000003" height="103.99999999999999" fill="rgba(242,242,243,.55)"/>
+<text x="206.90000000000003" y="91.00000000000001" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">13</text>
+<text x="206.90000000000003" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">7</text>
+<rect x="226.05200000000002" y="104" width="14.896000000000003" height="96" fill="rgba(242,242,243,.55)"/>
+<text x="233.50000000000003" y="99" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">12</text>
+<text x="233.50000000000003" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">8</text>
+<rect x="252.65200000000002" y="128" width="14.896000000000003" height="72" fill="rgba(242,242,243,.55)"/>
+<text x="260.1" y="123" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">9</text>
+<text x="260.1" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">9</text>
+<rect x="279.25199999999995" y="200" width="14.896000000000003" height="1" fill="rgba(242,242,243,.55)"/>
+<text x="286.69999999999993" y="195" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">0</text>
+<text x="286.69999999999993" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">10</text>
+<rect x="305.852" y="200" width="14.896000000000003" height="1" fill="rgba(242,242,243,.55)"/>
+<text x="313.29999999999995" y="195" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">0</text>
+<text x="313.29999999999995" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">11</text>
+<rect x="332.452" y="136" width="14.896000000000003" height="64" fill="rgba(242,242,243,.55)"/>
+<text x="339.9" y="131" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">8</text>
+<text x="339.9" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">12</text>
+<rect x="359.052" y="128" width="14.896000000000003" height="72" fill="rgba(242,242,243,.55)"/>
+<text x="366.5" y="123" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">9</text>
+<text x="366.5" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">13</text>
+<rect x="385.652" y="200" width="14.896000000000003" height="1" fill="rgba(242,242,243,.55)"/>
+<text x="393.09999999999997" y="195" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">0</text>
+<text x="393.09999999999997" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">14</text>
+<rect x="412.252" y="136" width="14.896000000000003" height="64" fill="rgba(242,242,243,.55)"/>
+<text x="419.7" y="131" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">8</text>
+<text x="419.7" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">15</text>
+<rect x="438.852" y="200" width="14.896000000000003" height="1" fill="rgba(242,242,243,.55)"/>
+<text x="446.29999999999995" y="195" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">0</text>
+<text x="446.29999999999995" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">16</text>
+<rect x="465.452" y="120.00000000000001" width="14.896000000000003" height="79.99999999999999" fill="rgba(242,242,243,.55)"/>
+<text x="472.9" y="115.00000000000001" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">10</text>
+<text x="472.9" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">17</text>
+<rect x="492.052" y="200" width="14.896000000000003" height="1" fill="rgba(242,242,243,.55)"/>
+<text x="499.5" y="195" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">0</text>
+<text x="499.5" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">18</text>
+<rect x="518.6519999999999" y="32.000000000000014" width="14.896000000000003" height="168" fill="rgba(242,242,243,.55)"/>
+<text x="526.0999999999999" y="27.000000000000014" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">21</text>
+<text x="526.0999999999999" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">19</text>
+<rect x="545.2520000000001" y="55.99999999999999" width="14.896000000000003" height="144" fill="rgba(242,242,243,.55)"/>
+<text x="552.7" y="50.99999999999999" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">18</text>
+<text x="552.7" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">20</text>
+<rect x="571.852" y="104" width="14.896000000000003" height="96" fill="rgba(242,242,243,.55)"/>
+<text x="579.3" y="99" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">12</text>
+<text x="579.3" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">21</text>
+<rect x="598.452" y="104" width="14.896000000000003" height="96" fill="rgba(242,242,243,.55)"/>
+<text x="605.9" y="99" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">12</text>
+<text x="605.9" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">22</text>
+<rect x="625.052" y="120.00000000000001" width="14.896000000000003" height="79.99999999999999" fill="rgba(242,242,243,.55)"/>
+<text x="632.5" y="115.00000000000001" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">10</text>
+<text x="632.5" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">23</text>
+<rect x="651.652" y="152" width="14.896000000000003" height="48" fill="rgba(242,242,243,.55)"/>
+<text x="659.1" y="147" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">6</text>
+<text x="659.1" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">24</text>
+<rect x="678.2520000000001" y="152" width="14.896000000000003" height="48" fill="rgba(242,242,243,.55)"/>
+<text x="685.7" y="147" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">6</text>
+<text x="685.7" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">25</text>
+<rect x="704.852" y="128" width="14.896000000000003" height="72" fill="rgba(242,242,243,.55)"/>
+<text x="712.3" y="123" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">9</text>
+<text x="712.3" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">26</text>
+<rect x="731.452" y="104" width="14.896000000000003" height="96" fill="rgba(242,242,243,.55)"/>
+<text x="738.9" y="99" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">12</text>
+<text x="738.9" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">27</text>
+<rect x="758.052" y="104" width="14.896000000000003" height="96" fill="rgba(242,242,243,.55)"/>
+<text x="765.5" y="99" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">12</text>
+<text x="765.5" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">28</text>
+<rect x="784.652" y="80" width="14.896000000000003" height="120" fill="rgba(242,242,243,.55)"/>
+<text x="792.1" y="75" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">15</text>
+<text x="792.1" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">29</text>
+<rect x="811.2520000000001" y="16" width="14.896000000000003" height="184" fill="rgba(242,242,243,.55)"/>
+<text x="818.7" y="11" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">23</text>
+<text x="818.7" y="215" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">30</text>
+</svg></div></div>
+  </section>
+
+  <section>
+    <h2>金曲与主题</h2>
+    <p class="sub">左：这个月被播得最多的 8 首。右：每天的歌单主题。</p>
+    <div class="two">
+      <div class="panel"><div class="scroll" style="--minw:430px"><svg viewBox="0 0 430 260" role="img" aria-labelledby="songs-t songs-d" preserveAspectRatio="xMinYMin meet">
+  <title id="songs-t">排名：呜呜、我不会喜欢你、踮起脚尖爱</title>
+  <desc id="songs-d">横向条形图，8 项，按次数降序</desc>
+<text x="0" y="24" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f08a59">呜呜</text>
+<rect x="150" y="14" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="14" width="160.0" height="12" fill="#f08a59" rx="0"/>
+<text x="430" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">3</text>
+<text x="0" y="54" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">我不会喜欢你</text>
+<rect x="150" y="44" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="44" width="106.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="54" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">2</text>
+<text x="0" y="84" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">踮起脚尖爱</text>
+<rect x="150" y="74" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="74" width="106.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="84" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">2</text>
+<text x="0" y="114" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">OH NO, OH …</text>
+<rect x="150" y="104" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="104" width="106.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="114" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">2</text>
+<text x="0" y="144" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">寂寞寂寞就好 (Li…</text>
+<rect x="150" y="134" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="134" width="106.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="144" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">2</text>
+<text x="0" y="174" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">执迷不悔 (Live)</text>
+<rect x="150" y="164" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="164" width="106.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="174" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">2</text>
+<text x="0" y="204" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">夏天的风</text>
+<rect x="150" y="194" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="194" width="106.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="204" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">2</text>
+<text x="0" y="234" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">夏夜晚风</text>
+<rect x="150" y="224" width="160" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="150" y="224" width="106.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="234" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">2</text>
+</svg></div></div>
+      <div class="panel"><div class="chips"><span class="chip">早睡早起身体好<i>04-01</i></span><span class="chip">怀念<i>04-02</i></span><span class="chip">一起去看愚蠢的晚霞<i>04-03</i></span><span class="chip">清·明<i>04-04</i></span><span class="chip">对话<i>04-05</i></span><span class="chip">祝你好运<i>04-06</i></span><span class="chip">会好的<i>04-07</i></span><span class="chip">要疯了！<i>04-08</i></span><span class="chip">远山。就是听到这些歌仿佛看见了远处的山<i>04-09</i></span><span class="chip">线<i>04-12</i></span><span class="chip">幼稚<i>04-13</i></span><span class="chip">所以风从哪里来呢<i>04-15</i></span><span class="chip">有时间一起呜呜吧<i>04-17</i></span><span class="chip">最爱的歌<i>04-19</i></span><span class="chip">R&amp;B<i>04-20</i></span><span class="chip">R&amp;B<i>04-21</i></span><span class="chip">窗外<i>04-22</i></span><span class="chip">彩虹<i>04-23</i></span><span class="chip">坦途<i>04-24</i></span><span class="chip">而立<i>04-25</i></span><span class="chip">动起来<i>04-26</i></span><span class="chip">夏夜晴朗的晚上<i>04-27</i></span><span class="chip">调休去死！！！<i>04-28</i></span><span class="chip">欢迎来到这个爱与欲望求之而不得的世界<i>04-29</i></span><span class="chip">分手<i>04-30</i></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>人：这个月谁在听，谁在点</h2>
+    <p class="sub">左：月度艺人 Top 8。右：月度点歌人 Top 8。</p>
+    <div class="two">
+      <div class="panel"><div class="scroll" style="--minw:430px"><svg viewBox="0 0 430 260" role="img" aria-labelledby="artists-t artists-d" preserveAspectRatio="xMinYMin meet">
+  <title id="artists-t">排名：王菲、彭坦、张国荣</title>
+  <desc id="artists-d">横向条形图，8 项，按次数降序</desc>
+<text x="0" y="24" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f08a59">王菲</text>
+<rect x="118" y="14" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="14" width="192.0" height="12" fill="#f08a59" rx="0"/>
+<text x="430" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">13</text>
+<text x="0" y="54" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">彭坦</text>
+<rect x="118" y="44" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="44" width="132.9" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="54" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">9</text>
+<text x="0" y="84" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">张国荣</text>
+<rect x="118" y="74" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="74" width="132.9" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="84" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">9</text>
+<text x="0" y="114" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">许嵩</text>
+<rect x="118" y="104" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="104" width="118.2" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="114" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">8</text>
+<text x="0" y="144" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">达达乐队</text>
+<rect x="118" y="134" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="134" width="103.4" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="144" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">7</text>
+<text x="0" y="174" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">达闻西乐队</text>
+<rect x="118" y="164" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="164" width="73.8" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="174" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">5</text>
+<text x="0" y="204" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">Matt吕彦良</text>
+<rect x="118" y="194" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="194" width="73.8" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="204" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">5</text>
+<text x="0" y="234" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">戴佩妮</text>
+<rect x="118" y="224" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="224" width="59.1" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="234" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">4</text>
+</svg></div></div>
+      <div class="panel"><div class="scroll" style="--minw:430px"><svg viewBox="0 0 430 260" role="img" aria-labelledby="contributors-t contributors-d" preserveAspectRatio="xMinYMin meet">
+  <title id="contributors-t">排名：吼吼破喉咙、任可爱-、横荷横荷</title>
+  <desc id="contributors-d">横向条形图，8 项，按次数降序</desc>
+<text x="0" y="24" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f08a59">吼吼破喉咙</text>
+<rect x="118" y="14" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="14" width="192.0" height="12" fill="#f08a59" rx="0"/>
+<text x="430" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">69</text>
+<text x="0" y="54" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">任可爱-</text>
+<rect x="118" y="44" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="44" width="105.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="54" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">38</text>
+<text x="0" y="84" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">横荷横荷</text>
+<rect x="118" y="74" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="74" width="86.3" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="84" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">31</text>
+<text x="0" y="114" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">NightCar…</text>
+<rect x="118" y="104" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="104" width="58.4" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="114" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">21</text>
+<text x="0" y="144" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">噗嗤就知道吃</text>
+<rect x="118" y="134" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="134" width="55.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="144" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">20</text>
+<text x="0" y="174" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">大藏藏</text>
+<rect x="118" y="164" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="164" width="50.1" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="174" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">18</text>
+<text x="0" y="204" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">会有猫的咸菜</text>
+<rect x="118" y="194" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="194" width="44.5" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="204" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">16</text>
+<text x="0" y="234" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">PP-0207</text>
+<rect x="118" y="224" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="224" width="33.4" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="234" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">12</text>
+</svg></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>曲风与年代</h2>
+    <p class="sub">左：按主唱艺人的 iTunes 标签聚合，未标注的单列。右：这个月这些歌的发行年代。</p>
+    <div class="two">
+      <div class="panel"><div class="scroll" style="--minw:430px"><svg viewBox="0 0 430 200" role="img" aria-labelledby="genres-t genres-d" preserveAspectRatio="xMinYMin meet">
+  <title id="genres-t">排名：Mandopop、未标注、Cantopop/HK-Pop</title>
+  <desc id="genres-d">横向条形图，6 项，按次数降序</desc>
+<text x="0" y="24" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f08a59">Mandopop</text>
+<rect x="118" y="14" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="14" width="192.0" height="12" fill="#f08a59" rx="0"/>
+<text x="430" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">150 · 50.2%</text>
+<text x="0" y="54" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">未标注</text>
+<rect x="118" y="44" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="44" width="83.2" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="54" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">65 · 21.7%</text>
+<text x="0" y="84" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">Cantopop…</text>
+<rect x="118" y="74" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="74" width="30.7" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="84" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">24 · 8.0%</text>
+<text x="0" y="114" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">Alternat…</text>
+<rect x="118" y="104" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="104" width="11.5" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="114" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">9 · 3.0%</text>
+<text x="0" y="144" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">Rock</text>
+<rect x="118" y="134" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="134" width="10.2" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="144" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">8 · 2.7%</text>
+<text x="0" y="174" font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12.5" fill="#f2f2f3">Chinese …</text>
+<rect x="118" y="164" width="192" height="12" fill="rgba(255,255,255,.06)" rx="0"/>
+<rect x="118" y="164" width="9.0" height="12" fill="rgba(242,242,243,.55)" rx="0"/>
+<text x="430" y="174" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="rgba(255,255,255,.62)">7 · 2.3%</text>
+</svg></div></div>
+      <div class="panel"><div class="scroll" style="--minw:430px"><svg viewBox="0 0 430 230" role="img" aria-labelledby="decades-t decades-d" preserveAspectRatio="xMinYMin meet">
+  <title id="decades-t">按发行年代分组的曲目次数</title>
+  <desc id="decades-d">柱状图，每个柱子是一个十年</desc>
+<line x1="34" y1="190" x2="422" y2="190" stroke="rgba(255,255,255,.06)"/>
+<text x="28" y="194" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">0</text>
+<line x1="34" y1="16" x2="422" y2="16" stroke="rgba(255,255,255,.06)"/>
+<text x="28" y="20" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">93</text>
+<rect x="46.19428571428571" y="188.1290322580645" width="31.040000000000003" height="1.8709677419354875" fill="rgba(242,242,243,.55)"/>
+<text x="61.714285714285715" y="183.1290322580645" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">1</text>
+<text x="61.714285714285715" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">1960s</text>
+<rect x="101.62285714285714" y="175.03225806451613" width="31.040000000000003" height="14.967741935483872" fill="rgba(242,242,243,.55)"/>
+<text x="117.14285714285714" y="170.03225806451613" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">8</text>
+<text x="117.14285714285714" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">1980s</text>
+<rect x="157.05142857142857" y="130.1290322580645" width="31.040000000000003" height="59.87096774193549" fill="rgba(242,242,243,.55)"/>
+<text x="172.57142857142858" y="125.12903225806451" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">32</text>
+<text x="172.57142857142858" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">1990s</text>
+<rect x="212.48" y="44.064516129032256" width="31.040000000000003" height="145.93548387096774" fill="rgba(242,242,243,.55)"/>
+<text x="228" y="39.064516129032256" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">78</text>
+<text x="228" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">2000s</text>
+<rect x="267.90857142857146" y="16" width="31.040000000000003" height="174" fill="rgba(242,242,243,.55)"/>
+<text x="283.42857142857144" y="11" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">93</text>
+<text x="283.42857142857144" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">2010s</text>
+<rect x="323.3371428571429" y="126.38709677419355" width="31.040000000000003" height="63.61290322580645" fill="rgba(242,242,243,.55)"/>
+<text x="338.8571428571429" y="121.38709677419355" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">34</text>
+<text x="338.8571428571429" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">2020s</text>
+<rect x="378.7657142857143" y="90.83870967741935" width="31.040000000000003" height="99.16129032258065" fill="rgba(242,242,243,.55)"/>
+<text x="394.2857142857143" y="85.83870967741935" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.62)">53</text>
+<text x="394.2857142857143" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="rgba(255,255,255,.40)">未知</text>
+</svg></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>口径</b>：按自然月聚合 25 天的歌单快照；同一天重复添加的同一首歌只算一次；「点歌人」取快照里的添加者 uid。<br>
+    <b>月报</b>：每月最后一天由 <code>monthly</code> workflow 自动生成，也可以手工补跑
+    <code>node automator.mjs monthly --month 2022-04</code>。
+    <a href="../03/">← 3 月</a>
+    <a href="../05/">5 月 →</a>
+  </footer>
+</div>
+</body>
+</html>

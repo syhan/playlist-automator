@@ -50,6 +50,13 @@ footer b{color:var(--muted);font-weight:600}
 .yearlist span{font-size:13px;color:var(--muted)}
 .yearlist em{margin-left:auto;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--soft)}
 @media(max-width:760px){.hl{grid-template-columns:1fr}}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.mg a{display:block;background:var(--panel);padding:12px 14px;text-decoration:none}
+.mg a:hover b{color:var(--accent)}
+.mg b{display:block;font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:19px;line-height:1.2}
+.mg span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--soft)}
+.hl.four{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.mg{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -343,12 +350,20 @@ footer b{color:var(--muted);font-weight:600}
     </div>
   </section>
 
+  <section>
+    <h2>月报</h2>
+    <p class="sub">每个月的细账（每月最后一天生成），点进去看。</p>
+    <div class="mg">
+      <a href="./01/"><b>1 月</b><span>70 次 · 14 天</span></a><a href="./02/"><b>2 月</b><span>45 次 · 13 天</span></a><a href="./03/"><b>3 月</b><span>54 次 · 16 天</span></a><a href="./04/"><b>4 月</b><span>41 次 · 15 天</span></a><a href="./05/"><b>5 月</b><span>46 次 · 13 天</span></a><a href="./06/"><b>6 月</b><span>37 次 · 14 天</span></a><a href="./07/"><b>7 月</b><span>54 次 · 17 天</span></a><a href="./08/"><b>8 月</b><span>45 次 · 17 天</span></a><a href="./09/"><b>9 月</b><span>46 次 · 17 天</span></a><a href="./10/"><b>10 月</b><span>36 次 · 15 天</span></a><a href="./11/"><b>11 月</b><span>45 次 · 15 天</span></a><a href="./12/"><b>12 月</b><span>45 次 · 18 天</span></a>
+    </div>
+  </section>
+
   <footer>
     <b>口径</b>：按自然年聚合 184 天的歌单快照；同一天重复添加的同一首歌只算一次；「点歌人」取快照里的添加者 uid。<br>
     <b>年度报告</b>：每年 12 月底单独跑一次（<code>annual</code> workflow），也可以手工补跑
     <code>node automator.mjs annual --year 2025</code>。
     <a href="../2024/">← 2024 年度报告</a>
-    
+    <a href="../2026/">2026 年度报告 →</a>
   </footer>
 </div>
 </body>

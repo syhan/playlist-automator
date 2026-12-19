@@ -50,6 +50,13 @@ footer b{color:var(--muted);font-weight:600}
 .yearlist span{font-size:13px;color:var(--muted)}
 .yearlist em{margin-left:auto;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--soft)}
 @media(max-width:760px){.hl{grid-template-columns:1fr}}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.mg a{display:block;background:var(--panel);padding:12px 14px;text-decoration:none}
+.mg a:hover b{color:var(--accent)}
+.mg b{display:block;font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif;font-weight:400;font-size:19px;line-height:1.2}
+.mg span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--soft)}
+.hl.four{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.mg{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -88,6 +95,11 @@ footer b{color:var(--muted);font-weight:600}
       <b>2025</b>
       <span>564 次 · 517 首 · 年度歌曲《下雨天真》</span>
       <em>184 天</em>
+    </a></li>
+    <li><a href="./2026/">
+      <b>2026</b>
+      <span>513 次 · 463 首 · 年度歌曲《好运来》 · 进行中</span>
+      <em>182 天</em>
     </a></li>
   </ul>
 
