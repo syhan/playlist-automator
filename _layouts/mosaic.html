@@ -12,6 +12,7 @@
   <a class="brand" href="{{ '/' | relative_url }}">
     <b>{{ site.title }}</b><span>{{ site.posts | size }} 期</span>
   </a>
+  <a class="navlink" href="{{ '/stats/' | relative_url }}">数据</a>
   <nav class="years">
     {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
     {%- for y in years -%}

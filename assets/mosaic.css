@@ -125,3 +125,9 @@ html[data-size="l"] .mosaic{--tile:max(150px,13vw);--gap:4px}
   .tile img,.meta,.d,.cf-item{transition:none}
   .tile:hover img{transform:none}
 }
+
+/* ---------- 顶栏里的独立页面入口 ---------- */
+.navlink{flex:0 0 auto;font-size:11.5px;color:rgba(255,255,255,.6);text-decoration:none;
+  padding:4px 10px;border:1px solid rgba(255,255,255,.14);border-radius:99px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.navlink:hover,.navlink:focus-visible{color:#fff;border-color:rgba(255,255,255,.4)}
