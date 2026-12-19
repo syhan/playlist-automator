@@ -14,6 +14,7 @@
  *   top       重排「精选」为历史重复推荐 Top N
  *   post      生成文章 + 封面拼图
  *   stats     重算统计产物（可选 sqlite）
+ *   page      重新生成站点统计页（gh-pages 的 /stats/）
  *
  * 用法：
  *   node automator.mjs                       # 全流程，只演练不写入
@@ -41,6 +42,7 @@ import {
 import { loadSnapshots, aggregate, topTracks, parseTheme } from './lib/aggregate.mjs'
 import { buildCover, writePost } from './lib/post.mjs'
 import { writeStats } from './lib/stats.mjs'
+import { writeStatsPage } from './lib/page.mjs'
 import { doctor, printReport } from './lib/doctor.mjs'
 import { loadCredentials, loadTokens, saveTokens } from './lib/keystore.mjs'
 import { describeError } from './lib/retry.mjs'
@@ -48,7 +50,7 @@ import { ensureSession } from './lib/auth.mjs'
 
 // ---------------------------------------------------------------- CLI
 
-const STEPS = ['snapshot', 'archive', 'clean', 'top', 'post', 'stats', 'doctor']
+const STEPS = ['snapshot', 'archive', 'clean', 'top', 'post', 'stats', 'page', 'doctor']
 
 function parseArgs(argv) {
   const opts = {
@@ -494,6 +496,28 @@ async function stepStats() {
   if (stat.failures.length) log(`    例：${stat.failures.join(' | ')}`)
 }
 
+async function stepPage() {
+  log(tag('7. page — 统计页 /stats/'))
+  const { days } = loadSnapshots(dataDir)
+  const agg = aggregate(days)
+
+  // 昵称直接用 stats 步骤产出的 contributors 文件（uid 次数 昵称），不再打网络
+  const names = new Map()
+  const contribFile = path.join(workDir, '.stats/contributors')
+  if (fs.existsSync(contribFile)) {
+    for (const line of fs.readFileSync(contribFile, 'utf8').split('\n')) {
+      const m = line.match(/^(\d+)\s+(\d+)\s+(.*)$/)
+      if (m) names.set(Number(m[1]), m[3].trim())
+    }
+  }
+
+  writeStatsPage(workDir, days, agg, {
+    log,
+    names,
+    genreFile: path.join(path.dirname(path.resolve(opts.config)), 'genres.json'),
+  })
+}
+
 async function stepDoctor() {
   const report = await doctor({ workDir, fix: opts.apply, log })
   printReport(report, { fix: opts.apply, log })
@@ -551,6 +575,7 @@ async function main() {
     else await run('post', () => stepPost(playlist))
   }
   if (opts.steps.includes('stats')) await run('stats', stepStats)
+  if (opts.steps.includes('page')) await run('page', stepPage)
   if (opts.steps.includes('doctor')) await run('doctor', stepDoctor)
 
   log(`\n完成。${opts.apply ? '' : '（dry-run：线上未做任何改动）'}`)

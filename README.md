@@ -23,6 +23,7 @@
 | `top` | 重算 Top20，先加后删，最后按排名 reorder |
 | `post` | 生成 `_posts/YYYY-MM-DD-fm896-radio.md` + 封面拼图 `images/cover_YYYYMMDD.jpg` + 首页用的缩略图 `images/thumbs/cover_YYYYMMDD.jpg` |
 | `stats` | 重算 `.stats/` 下的统计（歌曲/艺人/专辑/贡献者、`song_counts.csv`、可选 `stats.db`） |
+| `page` | 用全部快照重算站点上的 `/stats/` 统计页（`lib/page.mjs`，跟着跑批自动更新） |
 | `doctor` | 脏数据体检（`--apply` 时修复：补全缺失曲目、隔离坏快照、删空文章、重建封面、删掉内容重复的连续天只留最旧的一天） |
 
 不加 `--apply` 就是演练：只打印计划，线上不动，本地文件照常生成。
@@ -117,6 +118,19 @@ gh workflow run timer.yml --repo syhan/playlist-automator -f dry_run=true  # 演
 跑批本身的摘要写在 `RUN_SUMMARY`（默认 `/tmp/automator-run.json`），`lib/bark.mjs` 读它拼文案。
 
 ## 站点
+
+### 统计页 `/stats/`
+
+`node automator.mjs page` 生成的单页数据报告（不经过主题，自带样式），内容：
+
+- 月度收录量（含断档标注）、重复度分布、Top 艺人 / 点歌人、Top 专辑、发行年代、
+  曲风、按年月的记录覆盖率
+- 页面由 `lib/page.mjs` 从 `playlists/_data/*.json` 现算，每次跑批都会重写
+  `playlists/stats/index.html`，不需要手工维护数字
+- 曲风来自 `config/genres.json`（艺人 → iTunes `primaryGenreName` 的缓存）。
+  没有标注的艺人计入「未标注」，覆盖率会写在图下面；想提高覆盖率就往这个文件里补条目
+
+### 首页
 
 首页有两种看法，顶栏左上角切换（会记住选择，`#coverflow` 可直接深链到封面流）：
 
