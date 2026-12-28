@@ -57,52 +57,41 @@ accessToken 只有 24 小时，`lib/auth.mjs` 会用 refreshToken 自行续期
 
 ## 定时任务
 
-`.github/workflows/timer.yml` **没有 cron，只接受手动触发**。排期在一台常开的本地机器上：
+排期在 sisyphus（`10.0.0.200`，Mac mini 2012 / Debian 13，时区 Asia/Shanghai）本机执行，
+由 Node-RED 的 inject 节点触发 [`deploy/playlist-local.sh`](deploy/playlist-local.sh)：
 
-- 机器：`10.0.0.177`（Armbian，aarch64，时区 Asia/Shanghai）
-- `playlist-dispatch.timer`：**工作日 21:00** 跑一次 `playlist-dispatch.service`
-- 那个 service 用 curl 打 `POST /repos/syhan/playlist-automator/actions/workflows/timer.yml/dispatches`（`{"ref":"main"}`），token 放在 `~/.config/playlist-automator.token`（600）
-- 脚本本体在仓库里：[`deploy/playlist-dispatch.sh`](deploy/playlist-dispatch.sh)，装到 `~/.local/bin/playlist-dispatch.sh`；
-  unit 在 `~/.config/systemd/user/playlist-dispatch.{service,timer}`
-- 年度报告单独一个 timer：`playlist-annual.timer` = **每年 12-31 21:50**，用 `WF=annual.yml` 调同一个脚本打 `annual.yml`
-- 月度报告：`playlist-monthly.timer` 每天 21:30 检查，`ONLY_LAST_DAY=1` 只在月末那天真的打 `monthly.yml`
-- 查状态：`ssh 10.0.0.177 systemctl list-timers playlist-dispatch.timer playlist-annual.timer`、
-  `journalctl --user -u playlist-dispatch -n 20`
-- 验证线路（**不会触发跑批、不产生 run**）：`ssh 10.0.0.177 '~/.local/bin/playlist-dispatch.sh --recheck'`
+| 流程 | cron | 命令 |
+|---|---|---|
+| 工作日 21:00 歌单更新 | `0 21 * * 1-5` | `playlist-local.sh daily` |
+| 每天 21:30 月度报告检查 | `30 21 * * *` | `ONLY_LAST_DAY=1 playlist-local.sh monthly` |
+| 12-31 21:50 年度报告 | `50 21 31 12 *` | `playlist-local.sh annual` |
 
-### 触发脚本做的三件事
+- 脚本装在 `~/.local/bin/playlist-local.sh`，直接跑工作区 `~/Workspace/playlist-automator`
+  （`dada` 分支）；每次先 `git reset --hard origin/dada` 同步代码、`git reset --hard origin/gh-pages`
+  同步 `playlists/` 工作副本，跑完 commit + push gh-pages
+- 凭证在 `~/.config/ncm-cli/`（续期直接写回本地），Bark 地址在 `~/.config/playlist-automator.env`（600）
+- 查日志：`ssh sisyphus 'journalctl --user -u nodered -n 50'`，或 Node-RED 界面 `http://10.0.0.200:1880/`
+- 改完脚本要同步到机器上：
 
-1. **先复检线路，再触发**：调 mihomo 的 `GET /group/{组}/delay` 当场让 url-test 组重新
-   选一遍节点。mihomo 的 `interval` 这台配的是 86400s（24h），线路在两次探测之间坏掉
-   就会一直打死节点——2026-12-17 21:00 就是这样整晚没触发。`--recheck` 可单独跑。
-2. **等结果，再决定要不要重跑**：dispatch 失败（包括 curl 连不上 GitHub）隔
-   5/10/15/20/30 分钟重试，共 6 次、跨度约 80 分钟；运行失败只重跑「线上一个字都没写」
-   的那两类（登录态不可用 / ncm-cli manifest 拉不下来），其它失败直接放弃，
-   避免重复写入歌单。
-3. **盯到出结论**：轮询 `/actions/runs/{id}` 直到 completed，再按 conclusion 收尾。
-
-改完脚本要同步到机器上：
-
-```bash
-scp deploy/playlist-dispatch.sh deploy/phone-shared.py 10.0.0.177:.local/bin/
-```
+  ```bash
+  scp deploy/playlist-local.sh deploy/phone-shared.py sisyphus:.local/bin/
+  ```
 
 ### 手机自动化（红米 K30）
 
-工作日日更触发前，177 会先通过 WiFi adb 操作常驻充电的红米 K30（`10.0.0.168:5555`，
+日更前，sisyphus 会先通过 WiFi adb 操作常驻充电的红米 K30（`10.0.0.168:5555`，
 网易云已登录大藏藏）：
 
 - [`deploy/phone-shared.py`](deploy/phone-shared.py)：打开歌单 → 共享者面板 → 移除除
   大藏藏 / 吼吼破喉咙外的协作者 → 邀请好友 → 复制链接 → 从剪贴板取出新的
   `sharedId` 邀请链接（链接每次复制都会变）；结束时熄屏
-- 得到的链接作为 `timer.yml` 的 `invite_link` 输入传给 workflow，`lib/bark.mjs` 会把它
-  附在 Bark 成功通知正文里；没拿到链接时通知里会多一行 ⚠️。手机失败不阻塞日更
+- 得到的链接通过 `INVITE_LINK` 环境变量交给 `lib/bark.mjs`，附在 Bark 成功通知正文里；
+  没拿到链接时通知里会多一行 ⚠️。手机失败不阻塞日更
 - 手机策略：平时熄屏（`stay_on_while_plugged_in=0`、`screen_off_timeout=30000`、
   `lockscreen.disabled=1`），脚本开头唤醒、结束时 `KEYCODE_SLEEP` 熄屏；网易云已加
   入 Doze 白名单
 - **重启注意**：手机未 root，`adb tcpip 5555` 重启后会丢（`persist.adb.tcp.port` 写不进去），
   重启后需重新插一次 USB 执行 `adb tcpip 5555`；因此不配置自动重启
-- 177 上的 adb 解包在 `~/.local/share/android-adb`，包装脚本为 `~/.local/bin/adb`
 
 为什么不用 GitHub 的 `schedule`（实测，不是猜）：
 
@@ -110,39 +99,44 @@ scp deploy/playlist-dispatch.sh deploy/phone-shared.py 10.0.0.177:.local/bin/
   官方文档也明说会延迟、且「some queued jobs may be dropped」
 - `automator.mjs:103` 的 `day` 取「今天」（Asia/Shanghai），**没有补跑**。cron 定在
   05:00 UTC 时，延迟一旦超过 11 小时就跨过北京零点，把「明天」当成今天跑，当天歌单永远不归档
-- 本地触发是准点的：21:00 CST = 13:00 UTC，跑的时候 `day` 一定是当天
-
-> 这份 workflow 只存在于 `main`（`workflow_dispatch` 也要求文件在默认分支上），
-> 而代码在 `dada`（workflow 里用 `ref: dada` 取代码）。改 workflow 要切到 `main` 改，
-> 改在 `dada` 上不会生效。
-
-跑批做的事：
-
-- 凭证来自 environment `job` 的三个 secret：`NCM_DEVICE` / `NCM_CREDENTIALS` / `NCM_TOKENS`（base64 的原始文件）
-- 续期后的 `tokens.enc.json` 通过 Actions cache 传给下一次运行
-- `workflow_dispatch` 支持 `dry_run`（只演练）、`force_refresh`（强制续期）和 `invite_link`（由 177 传入）
+- 本机触发是准点的：21:00 CST = 13:00 UTC，跑的时候 `day` 一定是当天
 
 跑完推一条 [Bark](https://github.com/Finb/Bark) 通知到手机：成功发当天摘要（主题、几首、全收录加了几首），
 点开直达当天歌单 <https://music.163.com/playlist?id=6876152675>；失败发错误和出错的步骤，
-点开是这次运行的 Actions 日志，并带 `level=timeSensitive`（会穿透专注模式）。
+并带 `level=timeSensitive`（会穿透专注模式）。
 
-两台设备分两种收法，都放在 environment `job` 的 secret 里：
+两台设备分两种收法，都放在 `~/.config/playlist-automator.env`：
 
-| secret | 什么时候推 |
+| 变量 | 什么时候推 |
 |-|-|
 | `BARK_URL_ALWAYS` | 不管成败都推 —— 这台收全部 |
 | `BARK_URL_ON_SUCCESS` | 只在跑成功时推 —— 这台只收好消息 |
 
 一个变量里塞多条网址（逗号或换行分隔）就多推几台，加设备不用改代码。
+通知失败不会让跑批变红（只出一条 warning）——已经跑成的流水线不该被一条推送拖下水。
+跑批本身的摘要写在 `RUN_SUMMARY`（默认 `/tmp/playlist-automator-run.json`），`lib/bark.mjs` 读它拼文案。
+
+### GitHub Actions（手工兜底）
+
+`.github/workflows/{timer,monthly,annual}.yml` 保留 `workflow_dispatch`，不再有 cron，
+只作手工兜底：
 
 ```bash
+gh workflow run timer.yml --repo syhan/playlist-automator -f dry_run=true  # 演练一次
 gh secret set BARK_URL_ALWAYS     -e job --repo syhan/playlist-automator   # 粘贴 https://api.day.app/<key>
 gh secret set BARK_URL_ON_SUCCESS -e job --repo syhan/playlist-automator
-gh workflow run timer.yml --repo syhan/playlist-automator -f dry_run=true  # 演练一次，验证通知
 ```
 
-通知失败不会让跑批变红（只出一条 warning）——已经跑成的流水线不该被一条推送拖下水。
-跑批本身的摘要写在 `RUN_SUMMARY`（默认 `/tmp/automator-run.json`），`lib/bark.mjs` 读它拼文案。
+> 这份 workflow 只存在于 `main`（`workflow_dispatch` 也要求文件在默认分支上），
+> 而代码在 `dada`（workflow 里用 `ref: dada` 取代码）。改 workflow 要切到 `main` 改，
+> 改在 `dada` 上不会生效。
+
+兜底跑批做的事：
+
+- 凭证来自 environment `job` 的三个 secret：`NCM_DEVICE` / `NCM_CREDENTIALS` / `NCM_TOKENS`（base64 的原始文件）
+- 续期后的 `tokens.enc.json` 通过 Actions cache 传给下一次运行；**只有真的换到新 token 才存**，
+  否则残留的过期 token 会被换个 key 再存一份，restore-keys 取最新的那张反而把好的覆盖掉
+- `workflow_dispatch` 支持 `dry_run`（只演练）、`force_refresh`（强制续期）和 `invite_link`
 
 ## 站点
 
